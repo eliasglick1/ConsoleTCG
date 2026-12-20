@@ -48,3 +48,14 @@ constexpr std::string_view ANSIHIBoldCyan = "\033[1;96m";
 constexpr std::string_view ANSIHIBoldWhite = "\033[1;97m";
 // Other
 constexpr std::string_view ANSIItalic = "\033[3m";
+
+// Aliases
+constexpr std::string_view StyleError = ANSIHIRed;
+constexpr std::string_view StyleSuccess = ANSIHIGreen;
+constexpr std::string_view StyleBoldCyan = ANSIBoldCyan;
+constexpr std::string_view StyleWarn = ANSIYellow;
+constexpr std::string_view StyleProgress = ANSIPurple;
+constexpr std::string_view StyleCyan = ANSICyan;
+constexpr std::string_view StyleRed = ANSIRed;
+constexpr std::string_view StyleYellow = ANSIYellow;
+constexpr std::string_view StyleGreen = ANSIGreen;

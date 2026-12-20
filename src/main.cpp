@@ -5,7 +5,7 @@
 int main() {
     enableAnsiColors();
 
-    std::cout << ANSIRed << "Hello, world!" << ANSIReset << "\n";
+    std::cout << StyleError << "Hello, world!" << ANSIReset << "\n";
 
     return 0;
 }
