@@ -6,7 +6,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(SQLite3 REQUIRED)
 
-add_executable(consoleTCG src/main.cpp src/util/styles.cpp)
+add_executable(consoleTCG src/main.cpp src/util/styles.cpp src/util/util.cpp)
 target_link_libraries(consoleTCG PRIVATE SQLite3::SQLite3)
 
 if(WIN32)
