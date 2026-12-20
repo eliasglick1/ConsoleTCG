@@ -2,6 +2,7 @@
 
 #include <windows.h>
 
+/// Enables ANSI coloring in the console on Windows.
 void enableAnsiColors() {
     HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
     if (hOut == INVALID_HANDLE_VALUE) return;
