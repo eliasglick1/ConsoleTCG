@@ -1,7 +1,11 @@
 #include <iostream>
 
+#include "util/styles.hpp"
+
 int main() {
-    std::cout << "Hello, world!\n";
+    enableAnsiColors();
+
+    std::cout << ANSIRed << "Hello, world!" << ANSIReset << "\n";
 
     return 0;
 }

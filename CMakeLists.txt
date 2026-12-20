@@ -6,7 +6,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(SQLite3 REQUIRED)
 
-add_executable(consoleTCG src/main.cpp)
+add_executable(consoleTCG src/main.cpp src/util/styles.cpp)
 target_link_libraries(consoleTCG PRIVATE SQLite3::SQLite3)
 
 if(WIN32)
@@ -17,7 +17,7 @@ if(WIN32)
         )
     elseif(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
         target_compile_options(consoleTCG PRIVATE 
-            -Wall -Wextra -Wpedantic
+            -Wall -Wextra -Wpedantic -O0
             $<$<CONFIG:Debug>:-fsanitize=address,undefined -fno-omit-frame-pointer>
         )
         target_link_options(consoleTCG PRIVATE 
@@ -28,7 +28,7 @@ if(WIN32)
     endif()
 else()
     target_compile_options(consoleTCG PRIVATE 
-        -Wall -Wextra -Wpedantic
+        -Wall -Wextra -Wpedantic -O2
         $<$<CONFIG:Debug>:-fsanitize=address,undefined -fno-omit-frame-pointer>
     )
     target_link_options(consoleTCG PRIVATE 
