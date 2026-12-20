@@ -12,13 +12,13 @@ run-debug: debug
 	@echo "OUTPUT (DEBUG):"
 	@echo "---------------"
 	@echo ""
-	./build/consoleTCG.exe
+	@./build/consoleTCG.exe
 
 run-release: release
 	@echo "OUTPUT (RELEASE):"
 	@echo "-----------------"
 	@echo ""
-	./build/consoleTCG.exe
+	@./build/consoleTCG.exe
 
 clean:
 	rm -rf build
