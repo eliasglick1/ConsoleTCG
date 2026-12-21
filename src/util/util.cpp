@@ -23,6 +23,7 @@ void waitKeypress() {
 }
 
 /// @brief Sleeps for a certain number of milliseconds
+/// @param milliseconds Number of milliseconds to sleep
 void sleep(int milliseconds) {
     std::this_thread::sleep_for(std::chrono::milliseconds(milliseconds));
     return;
