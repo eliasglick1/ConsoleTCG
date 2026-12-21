@@ -32,14 +32,18 @@ void sleep(int milliseconds) {
 /// @brief Gives a message before main() exits.
 void quitGame() {
     clearScreen();
-    std::cout << "Quitting" << Newline;
+    std::cout << "Quitting";
     sleep(100);
-    std::cout << "Quitting." << Newline;
+    clearScreen();
+    std::cout << "Quitting.";
     sleep(100);
-    std::cout << "Quitting.." << Newline;
+    clearScreen();
+    std::cout << "Quitting..";
     sleep(100);
-    std::cout << "Quitting..." << Newline;
+    clearScreen();
+    std::cout << "Quitting...";
     sleep(100);
+    clearScreen();
     return;
 }
 
