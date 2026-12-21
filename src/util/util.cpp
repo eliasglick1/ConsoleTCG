@@ -1,17 +1,51 @@
 #include "util.hpp"
 
 #include <iostream>
+#include <algorithm>
+
 #include <conio.h>
 
-/// Helper to clear the screen.
+#include "styles.hpp"
+
+/// @brief Helper to clear the screen.
 void clearScreen() {
     // \033[2J clears, \033[1;1H moves the cursor to the top left
     std::cout << "\033[2J\033[1;1H" << std::flush;
     return;
 }
 
-/// Waits for a keypress before continuing.
+/// @brief Waits for a keypress before continuing.
 void waitKeypress() {
     _getch();
     return;
+}
+
+/// @brief Gets clean input from the user with error messages for disallowed inputs or invalid inputs.
+/// @param prompt What to prompt the user with
+/// @param allowed Allowed inputs
+/// @param disallowed Disallowed inputs
+/// @param disallowedMessage Message for inputs in the disallowed list and not in the allowed list
+/// @param invalidMessage Message for inputs that aren't in either list
+/// @return std::string with the user's input
+std::string cleanInput(std::string prompt, std::vector<std::string> allowed, std::vector<std::string> disallowed, std::string disallowedMessage, std::string invalidMessage) {
+    std::string input;
+
+    std::cout << prompt;
+    std::getline(std::cin, input);
+
+    while (std::find(allowed.begin(), allowed.end(), input) == allowed.end()) {
+        std::cout << "\033[2K";
+
+        if (std::find(disallowed.begin(), disallowed.end(), input) == disallowed.end()) 
+            std::cout << StyleError << invalidMessage << ANSIReset << Newline;
+        else 
+            std::cout << StyleError << disallowedMessage << ANSIReset << Newline;
+
+        std::cout << "\033[2A\033[2K" << prompt << std::flush;
+        std::getline(std::cin, input);
+    }
+
+    std::cout << "\033[2K";
+
+    return input;
 }

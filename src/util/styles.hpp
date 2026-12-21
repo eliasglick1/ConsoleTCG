@@ -59,3 +59,4 @@ constexpr std::string_view StyleCyan = ANSICyan;
 constexpr std::string_view StyleRed = ANSIRed;
 constexpr std::string_view StyleYellow = ANSIYellow;
 constexpr std::string_view StyleGreen = ANSIGreen;
+constexpr std::string_view Newline = "\n";
