@@ -22,7 +22,7 @@ namespace random {
     /// @param vec The vector to choose from, with type T
     /// @param rng The algorithm generating the random index
     /// @return The randomized item
-    std::optional<T> randomChoice(std::vector<T> vec, std::mt19937& rng) {
+    std::optional<T> randomChoice(std::vector<T>& vec, std::mt19937& rng) {
         int a, b;
         if (vec.empty() == false) a = 0, b = vec.size() - 1;
         else return std::nullopt;
