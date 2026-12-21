@@ -76,3 +76,31 @@ std::string cleanInput(std::string prompt, std::vector<std::string> allowed, std
 
     return input;
 }
+
+/// @brief Creates a mt19937 at the beginning of main()
+/// @return std::mt19937
+std::mt19937 random::getRandom() {
+    std::random_device rd;
+    std::mt19937 rng(rd());
+    return rng;
+}
+
+/// @brief Gives a random integer from a to b
+/// @param a Inclusive start of the range
+/// @param b Inclusive end of the range
+/// @param rng The algorithm generating the numbers
+/// @return The randomized integer
+int random::randomInt(int a, int b, std::mt19937& rng) {
+    std::uniform_int_distribution<int> d(a, b);
+    return d(rng);
+}
+
+/// @brief Gives a random real number (float) from a to b
+/// @param a Inclusive start of the range
+/// @param b Inclusive end of the range
+/// @param rng The algorithm generating the numbers
+/// @return The randomized float
+float random::randomReal(float a, float b, std::mt19937& rng) {
+    std::uniform_real_distribution<float> f(a, b);
+    return f(rng);
+}
