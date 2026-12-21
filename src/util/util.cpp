@@ -2,6 +2,8 @@
 
 #include <iostream>
 #include <algorithm>
+#include <thread>
+#include <chrono>
 
 #include <conio.h>
 
@@ -17,6 +19,12 @@ void clearScreen() {
 /// @brief Waits for a keypress before continuing.
 void waitKeypress() {
     _getch();
+    return;
+}
+
+/// @brief Sleeps for a certain number of milliseconds
+void sleep(int milliseconds) {
+    std::this_thread::sleep_for(std::chrono::milliseconds(milliseconds));
     return;
 }
 
