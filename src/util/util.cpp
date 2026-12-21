@@ -28,6 +28,20 @@ void sleep(int milliseconds) {
     return;
 }
 
+/// @brief Gives a message before main() exits.
+void quitGame() {
+    clearScreen();
+    std::cout << "Quitting" << Newline;
+    sleep(100);
+    std::cout << "Quitting." << Newline;
+    sleep(100);
+    std::cout << "Quitting.." << Newline;
+    sleep(100);
+    std::cout << "Quitting..." << Newline;
+    sleep(100);
+    return;
+}
+
 /// @brief Gets clean input from the user with error messages for disallowed inputs or invalid inputs.
 /// @param prompt What to prompt the user with
 /// @param allowed Allowed inputs
