@@ -4,6 +4,8 @@
 #include <vector>
 #include <random>
 #include <optional>
+#include <algorithm>
+#include <iterator>
 
 void clearScreen();
 void waitKeypress();
@@ -28,5 +30,21 @@ namespace random {
         else return std::nullopt;
         
         return vec.at(random::randomInt(a, b, rng));
+    }
+
+    template <typename T>
+    /// @brief Gives a random set of non-duplicate (index, not item-based) items from a given vector
+    /// @param vec The vector to choose from, with type T
+    /// @param n Number of elements to sample
+    /// @param rng The algorithm generating the random index
+    /// @return The randomized items
+    std::optional<std::vector<T>> randomSample(const std::vector<T>& vec, std::size_t n, std::mt19937& rng) {
+        if (vec.size() < n) return std::nullopt;
+        
+        std::vector<T> samp;
+        samp.reserve(n);
+        std::sample(vec.begin(), vec.end(), std::back_inserter(samp), n, rng);
+
+        return samp;
     }
 }
