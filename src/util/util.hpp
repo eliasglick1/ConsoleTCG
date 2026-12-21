@@ -47,4 +47,12 @@ namespace random {
 
         return samp;
     }
+
+    template <typename T>
+    std::optional<T> randomWeightedChoice(const std::vector<T>& vec, const std::vector<double>& weights, std::mt19937& rng) {
+        if (vec.size() != weights.size()) return std::nullopt;
+
+        std::discrete_distribution<> dist(weights.begin(), weights.end());
+        return vec.at(dist(rng));
+    }
 }
