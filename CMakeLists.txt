@@ -1,13 +1,24 @@
 cmake_minimum_required(VERSION 3.15)
-project(ConsoleTCG LANGUAGES CXX)
+project(ConsoleTCG LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(SQLite3 REQUIRED)
+add_library(sqlite3 STATIC deps/sqlite/sqlite3.c)
+target_include_directories(sqlite3 SYSTEM PUBLIC deps/sqlite)
 
-add_executable(consoleTCG src/main.cpp src/util/styles.cpp src/util/util.cpp)
-target_link_libraries(consoleTCG PRIVATE SQLite3::SQLite3)
+if(UNIX)
+    find_package(Threads REQUIRED)
+    target_link_libraries(sqlite3 PUBLIC Threads::Threads ${CMAKE_DL_LIBS})
+endif()
+
+add_executable(consoleTCG
+    src/main.cpp
+    src/util/styles.cpp
+    src/util/util.cpp
+)
+
+target_link_libraries(consoleTCG PRIVATE sqlite3)
 
 if(WIN32)
     if(MSVC)
