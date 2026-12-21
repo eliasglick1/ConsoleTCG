@@ -46,6 +46,10 @@ src/
     logic/   # Game logic, such as enemy generation or damage
     storage/ # Manages user save data and game data through SQLite
     util/    # Utilities, such as screen rendering and input handling
+        styles.cpp # Style handling
+        styles.hpp
+        util.cpp   # Utilities
+        util.hpp
     main.cpp # Entry point
 .gitignore
 CMakeLists.txt
